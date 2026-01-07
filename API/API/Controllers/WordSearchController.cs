@@ -4,10 +4,9 @@ using API.Infraestructure;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/wordsearch")]
+[Route("wordsearch")]
 public class WordSearchController : MainController
 {
-
-    [HttpPost("search")]
-    public IActionResult Search([FromBody] WordSearchRequest request) => new FxWordSearch().SearchAsync(request);
+    [HttpPost]
+    public IActionResult Search([FromBody] WordSearchRequest request) => new FxWordSearch().Search(request);
 }
