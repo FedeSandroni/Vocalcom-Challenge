@@ -1,24 +1,26 @@
-export type WordSearchRequestT = {
+export type WordSearchDirection = "H" | "V";
+
+export type WordSearchRequest = {
   matrix: string[];
   words: string[];
   top?: number;
 };
 
-export type WordSearchMatchT = {
+export type WordSearchMatch = {
   row: number;
   col: number;
-  dir: "H" | "V";
+  dir: WordSearchDirection;
   length: number;
 };
 
-export type WordSearchTopItemT = {
+export type WordSearchTopItem = {
   word: string;
   count: number;
-  matches: WordSearchMatchT[];
+  matches: WordSearchMatch[];
 };
 
-export type WordSearchResponseT = {
-  top: WordSearchTopItemT[];
+export type WordSearchResponse = {
+  top: WordSearchTopItem[];
   meta: {
     rows: number;
     cols: number;

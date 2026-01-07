@@ -1,5 +1,5 @@
 import { WordSearchScreen } from "@/components/organism/word-search";
 
-export default async function Home() {
+export default function Home() {
   return <WordSearchScreen />;
 }
