@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-namespace API.Infraestructure;
+﻿namespace API.Infraestructure;
 
 [Route("[controller]")]
 [ApiController]

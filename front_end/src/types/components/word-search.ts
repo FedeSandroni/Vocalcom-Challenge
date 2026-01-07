@@ -1,12 +1,9 @@
 import type { MatrixCellKey } from "@/types";
 
 export type WordSearchHeaderProps = {
-  topValue: string;
-  onTopChange: (nextValue: string) => void;
   onSearch: () => void;
   canSearch: boolean;
   isSearching: boolean;
-  topError: string | null;
   wordsCount: number;
   matrixLabel: string;
   metaLabel: string | null;

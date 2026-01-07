@@ -12,5 +12,5 @@ public class ApiError(string message, int internalCode)
     public string Message { get; set; } = message;
     public int InternalCode { get; set; } = internalCode;
 
-    //Here you can have a number to represent the type (warning, error) for better UI
+    //Here you can have a enum(number) to represent the type (warning, error) for better UI
 }

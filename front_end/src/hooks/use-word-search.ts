@@ -5,19 +5,15 @@ import type { WordSearchState } from "@/types";
 import {
   buildHighlightedCells,
   buildWordSearchRequest,
-  extractApiErrorMessage,
-  extractWordSearchResponse,
-  getRequestUrl,
   parseMatrixRows,
-  parseTop,
   parseWordsDistinct,
   validateMatrix,
 } from "@/utils";
+import { searchWords } from "@/actions/search";
 
 const initialState: WordSearchState = {
   wordsText: "",
   matrixText: "",
-  topText: "10",
   isLoading: false,
   errorMessage: null,
   result: null,
@@ -38,12 +34,10 @@ export function useWordSearch() {
     [state.matrixText]
   );
   const matrixValidation = useMemo(() => validateMatrix(matrix), [matrix]);
-  const topValidation = useMemo(() => parseTop(state.topText), [state.topText]);
 
   const canSearch =
     words.length > 0 &&
     matrixValidation.isValid === true &&
-    topValidation.message === null &&
     state.isLoading === false;
 
   const metaLabel =
@@ -131,55 +125,25 @@ export function useWordSearch() {
       return;
     }
 
-    if (topValidation.message) {
-      setState((prev) => ({
-        ...prev,
-        errorMessage: null,
-      }));
-      return;
-    }
-
-    const requestBody = buildWordSearchRequest(
-      matrix,
-      words,
-      topValidation.top
-    );
+    const requestBody = buildWordSearchRequest(matrix, words);
 
     setState((prev) => ({ ...prev, isLoading: true, errorMessage: null }));
 
     try {
-      const response = await fetch(getRequestUrl(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestBody),
-      });
-      const payload = (await response.json()) as unknown;
-      const extractedResponse = extractWordSearchResponse(payload);
-
-      if (!response.ok) {
-        const apiMessage = extractApiErrorMessage(payload);
-        const fallbackMessage = `Request failed (${response.status}).`;
+      const actionResult = await searchWords(requestBody);
+      console.log(actionResult);
+      if (actionResult.ok === false) {
         setState((prev) => ({
           ...prev,
           isLoading: false,
-          errorMessage: apiMessage ?? fallbackMessage,
-          result: extractedResponse,
-          ...buildSelection(null, null, 0),
-        }));
-        return;
-      }
-
-      if (!extractedResponse) {
-        setState((prev) => ({
-          ...prev,
-          isLoading: false,
-          errorMessage: "Unexpected response shape from the API.",
+          errorMessage: actionResult.message,
           result: null,
           ...buildSelection(null, null, 0),
         }));
         return;
       }
 
+      const extractedResponse = actionResult.data;
       const firstWord =
         extractedResponse.top.length > 0 ? extractedResponse.top[0].word : null;
 
@@ -190,7 +154,7 @@ export function useWordSearch() {
         result: extractedResponse,
         ...buildSelection(extractedResponse, firstWord, 0),
       }));
-    } catch (error) {
+    } catch {
       setState((prev) => ({
         ...prev,
         isLoading: false,
@@ -204,8 +168,6 @@ export function useWordSearch() {
     matrix,
     matrixValidation.isValid,
     matrixValidation.message,
-    topValidation.message,
-    topValidation.top,
     words,
   ]);
 
@@ -217,21 +179,15 @@ export function useWordSearch() {
     setState((prev) => ({ ...prev, matrixText: nextValue }));
   }, []);
 
-  const setTopText = useCallback((nextValue: string) => {
-    setState((prev) => ({ ...prev, topText: nextValue }));
-  }, []);
-
   return {
     state,
     words,
     matrix,
     matrixValidation,
-    topValidation,
     canSearch,
     metaLabel,
     setWordsText,
     setMatrixText,
-    setTopText,
     handleSelectWord,
     handleSelectMatch,
     handleSearch,

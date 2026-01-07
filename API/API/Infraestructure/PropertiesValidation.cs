@@ -10,33 +10,33 @@ public sealed class IsValidMatrixAttribute(int maxRows = 64, int maxCols = 64) :
     {
         if (value is not List<string> matrix)
         {
-            return new ValidationResult("Matrix inválida.");
+            return new ValidationResult("Invalid matrix.");
         }
 
         if (matrix.Count == 0)
         {
-            return new ValidationResult("Matrix es requerida.");
+            return new ValidationResult("Matrix is ​​required.");
         }
 
         if (matrix.Count > maxRows)
         {
-            return new ValidationResult($"Matrix solo soporta hasta {maxRows} filas.");
+            return new ValidationResult($"Matrix only supports up to {maxRows} rows.");
         }
 
         string firstRow = matrix[0] ?? string.Empty;
         if (firstRow.Length == 0)
         {
-            return new ValidationResult("Las filas de Matrix no pueden estar vacías.");
+            return new ValidationResult("The rows in the Matrix cannot be empty.");
         }
 
         if (firstRow.Length > maxCols)
         {
-            return new ValidationResult($"Matrix solo soporta hasta {maxCols} columnas.");
+            return new ValidationResult($"Matrix only supports up to {maxCols} columns.");
         }
 
         int expectedCols = firstRow.Length;
         return matrix.Any(row => (row ?? string.Empty).Length != expectedCols)
-            ? new ValidationResult("Todas las filas deben tener el mismo largo.")
+            ? new ValidationResult("All rows must be the same length.")
             : ValidationResult.Success;
     }
 }
@@ -58,7 +58,7 @@ public class IsRequiredList(string message, int minValue = 1) : RequiredAttribut
         IList list = (IList)value;
         if (list.Count < _minValue)
         {
-            ErrorMessage = $"{_message} deben contener al menos {_minValue} item.";
+            ErrorMessage = $"{_message} must contain at least {_minValue} item.";
             return false;
         }
         else

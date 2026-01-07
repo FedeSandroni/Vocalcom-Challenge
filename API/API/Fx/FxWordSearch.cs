@@ -1,10 +1,4 @@
 ﻿using API.Infrastructure;
-using API.Models;
-using API.Models.Responses;
-using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace API.Core;
 

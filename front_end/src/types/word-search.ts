@@ -3,7 +3,6 @@ export type WordSearchDirection = "H" | "V";
 export type WordSearchRequest = {
   matrix: string[];
   words: string[];
-  top?: number;
 };
 
 export type WordSearchMatch = {

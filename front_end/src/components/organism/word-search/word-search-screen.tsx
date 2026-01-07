@@ -14,12 +14,10 @@ export function WordSearchScreen() {
     words,
     matrix,
     matrixValidation,
-    topValidation,
     canSearch,
     metaLabel,
     setWordsText,
     setMatrixText,
-    setTopText,
     handleSelectWord,
     handleSelectMatch,
     handleSearch,
@@ -28,7 +26,7 @@ export function WordSearchScreen() {
   const matrixSizeLabel =
     matrix.length > 0 && (matrix[0]?.length ?? 0) > 0
       ? `${matrix.length}x${matrix[0].length}`
-      : "n/a";
+      : "N/A";
 
   const matrixErrorText =
     matrixValidation.isValid === false && matrix.length > 0
@@ -42,24 +40,18 @@ export function WordSearchScreen() {
   return (
     <section className="relative grid gap-6">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 right-0 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-sky-200/40 blur-3xl" />
+        <div className="absolute -top-24 right-0 h-64 w-64 rounded-full" />
+        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full" />
       </div>
-
       <WordSearchHeader
-        topValue={state.topText}
-        onTopChange={setTopText}
         onSearch={handleSearch}
         canSearch={canSearch}
         isSearching={state.isLoading}
-        topError={topValidation.message}
         wordsCount={words.length}
         matrixLabel={matrixSizeLabel}
         metaLabel={metaLabel}
       />
-
       <WordSearchStatus errorMessage={state.errorMessage} />
-
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div className="grid gap-6">
           <WordSearchInputPanel
@@ -76,7 +68,6 @@ export function WordSearchScreen() {
             matrixSizeLabel={matrixSizeLabel}
           />
         </div>
-
         <ResultsList
           items={state.result ? state.result.top : []}
           selectedWord={state.selectedWord}

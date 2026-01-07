@@ -1,20 +1,16 @@
-import classNames from "classnames";
-import { Badge, Button, Card, CardContent, Input } from "@/components/atoms";
+import { Badge, Button, Card, CardContent } from "@/components/atoms";
 import type { WordSearchHeaderProps } from "@/types";
 
 export function WordSearchHeader({
-  topValue,
-  onTopChange,
   onSearch,
   canSearch,
   isSearching,
-  topError,
   wordsCount,
   matrixLabel,
   metaLabel,
 }: WordSearchHeaderProps) {
   return (
-    <Card className="relative overflow-hidden border-muted bg-linear-to-br from-slate-50 via-white to-amber-50 animate-in fade-in-0 duration-500">
+    <Card className="relative overflow-hidden animate-in fade-in-0 duration-500">
       <CardContent className="grid gap-4 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid gap-1">
@@ -34,24 +30,7 @@ export function WordSearchHeader({
             </p>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-[auto_auto] sm:items-end">
-            <div className="grid gap-1">
-              <label className="text-xs text-muted-foreground">Top</label>
-              <Input
-                value={topValue}
-                onChange={(event) => onTopChange(event.target.value)}
-                inputMode="numeric"
-                className={classNames(
-                  "h-9 w-24",
-                  topError &&
-                    "border-destructive focus-visible:ring-destructive"
-                )}
-                placeholder="10"
-              />
-              {topError && (
-                <span className="text-xs text-destructive">{topError}</span>
-              )}
-            </div>
+          <div className="grid gap-2">
             <Button
               type="button"
               className="h-9"

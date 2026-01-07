@@ -1,3 +1,5 @@
+"use server";
+
 import axios from "axios";
 
 export const axiosInstance = axios.create({
@@ -6,7 +8,7 @@ export const axiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.response.use(
-  (response) => response.data,
+  (response) => response.data.data,
   (err) => {
     const data = err?.response?.data;
     const message =

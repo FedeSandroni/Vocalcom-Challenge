@@ -15,7 +15,7 @@ export function WordSearchMatrixPreview({
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold">Matrix preview</h2>
           <Badge variant="secondary" className="text-xs">
-            {hasMatrix ? matrixSizeLabel : "n/a"}
+            {hasMatrix ? matrixSizeLabel : "N/A"}
           </Badge>
         </div>
         <Separator />

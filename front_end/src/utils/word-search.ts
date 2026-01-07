@@ -1,10 +1,8 @@
 import type {
-  ApiResult,
   MatrixCellKey,
   MatrixValidationState,
   WordSearchMatch,
   WordSearchRequest,
-  WordSearchResponse,
   WordsPreviewState,
 } from "@/types";
 
@@ -144,72 +142,9 @@ export const validateMatrix = (matrix: string[]) => {
   return { isValid: true, message: null };
 };
 
-export const parseTop = (topText: string) => {
-  const trimmed = topText.trim();
-  if (trimmed.length === 0) return { top: null, message: null };
-
-  const parsed = Number(trimmed);
-  if (Number.isFinite(parsed) === false) {
-    return { top: null, message: "Top must be a number." };
-  }
-  if (Number.isInteger(parsed) === false) {
-    return { top: null, message: "Top must be an integer." };
-  }
-  if (parsed <= 0) {
-    return { top: null, message: "Top must be greater than 0." };
-  }
-
-  return { top: parsed, message: null };
-};
-
-export const getRequestUrl = (): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-  if (typeof baseUrl === "string" && baseUrl.trim().length > 0) {
-    return `${baseUrl.replace(/\/+$/, "")}/api/word-search/search`;
-  }
-  return "/api/word-search/search";
-};
-
-export const extractWordSearchResponse = (
-  payload: unknown
-): WordSearchResponse | null => {
-  if (!payload || typeof payload !== "object") return null;
-  const asDirect = payload as Partial<WordSearchResponse>;
-  if (
-    Array.isArray(asDirect.top) &&
-    asDirect.meta &&
-    typeof asDirect.meta === "object"
-  ) {
-    return asDirect as WordSearchResponse;
-  }
-  const asApiResult = payload as ApiResult<WordSearchResponse>;
-  if (asApiResult && asApiResult.data && typeof asApiResult.data === "object") {
-    const data = asApiResult.data as Partial<WordSearchResponse>;
-    if (Array.isArray(data.top) && data.meta && typeof data.meta === "object") {
-      return asApiResult.data;
-    }
-  }
-  return null;
-};
-
-export const extractApiErrorMessage = (payload: unknown): string | null => {
-  if (!payload || typeof payload !== "object") return null;
-  const asApiResult = payload as ApiResult<unknown>;
-  if (asApiResult && asApiResult.error && typeof asApiResult.error === "object") {
-    const message = asApiResult.error.message;
-    if (typeof message === "string" && message.trim().length > 0) {
-      return message;
-    }
-  }
-  return null;
-};
-
 export const buildWordSearchRequest = (
   matrix: string[],
-  words: string[],
-  top: number | null
+  words: string[]
 ): WordSearchRequest => {
-  const requestBody: WordSearchRequest = { matrix, words };
-  if (top !== null) requestBody.top = top;
-  return requestBody;
+  return { matrix, words };
 };

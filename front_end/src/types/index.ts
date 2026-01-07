@@ -5,7 +5,13 @@ export type {
   WordSearchResponse,
   WordSearchTopItem,
 } from "./word-search";
-export type { ApiError, ApiResult } from "./api";
+export type {
+  ApiError,
+  ApiResult,
+  ActionResult,
+  ApiWordSearchResponse,
+  SearchWordsResult,
+} from "./api";
 export type { WordSearchState } from "./word-search-state";
 export type {
   MatrixCellClickPayload,
