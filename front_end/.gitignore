@@ -1,5 +1,16 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
 # dependencies
 /node_modules
 /.pnp
@@ -12,6 +23,14 @@
 
 # testing
 /coverage
+
+# Serverless directories
+.serverless/
+
+.DS_Store
+
+# Next.js build output
+.next
 
 # next.js
 /.next/
@@ -31,7 +50,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
+.env.dev
+.env.prod
 
 # vercel
 .vercel
