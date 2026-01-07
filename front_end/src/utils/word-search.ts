@@ -1,10 +1,12 @@
-import type { ApiResult, MatrixCellKey, MatrixValidationState } from "@/types";
 import type {
+  ApiResult,
+  MatrixCellKey,
+  MatrixValidationState,
   WordSearchMatch,
   WordSearchRequest,
   WordSearchResponse,
-} from "@/types/word-search";
-import type { WordsPreviewState } from "@/types/components/words-input";
+  WordsPreviewState,
+} from "@/types";
 
 export const MAX_MATRIX_SIZE = 64;
 

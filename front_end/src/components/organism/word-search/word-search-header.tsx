@@ -1,8 +1,6 @@
-"use client";
-
-import type { WordSearchHeaderProps } from "@/types";
+import classNames from "classnames";
 import { Badge, Button, Card, CardContent, Input } from "@/components/atoms";
-import { cn } from "@/lib/utils";
+import type { WordSearchHeaderProps } from "@/types";
 
 export function WordSearchHeader({
   topValue,
@@ -16,7 +14,7 @@ export function WordSearchHeader({
   metaLabel,
 }: WordSearchHeaderProps) {
   return (
-    <Card className="relative overflow-hidden border-muted bg-linear-to-br from-slate-50 via-white to-amber-50 animate-in fade-in-0 duration-500">
+    <Card className="relative overflow-hidden border-muted bg-gradient-to-br from-slate-50 via-white to-amber-50 animate-in fade-in-0 duration-500">
       <CardContent className="grid gap-4 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid gap-1">
@@ -43,17 +41,15 @@ export function WordSearchHeader({
                 value={topValue}
                 onChange={(event) => onTopChange(event.target.value)}
                 inputMode="numeric"
-                className={cn(
+                className={classNames(
                   "h-9 w-24",
-                  topError
-                    ? "border-destructive focus-visible:ring-destructive"
-                    : ""
+                  topError && "border-destructive focus-visible:ring-destructive"
                 )}
                 placeholder="10"
               />
-              {topError ? (
+              {topError && (
                 <span className="text-xs text-destructive">{topError}</span>
-              ) : null}
+              )}
             </div>
             <Button
               type="button"

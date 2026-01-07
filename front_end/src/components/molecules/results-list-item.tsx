@@ -1,9 +1,7 @@
-"use client";
-
-import type { ResultsListItemProps } from "@/types";
+import classNames from "classnames";
 import { Badge, Button } from "@/components/atoms";
-import { cn } from "@/lib/utils";
-import { ResultsMatchControls } from "@/components/molecules/results-match-controls";
+import type { ResultsListItemProps } from "@/types";
+import { ResultsMatchControls } from "./results-match-controls";
 
 export function ResultsListItem({
   item,
@@ -16,7 +14,7 @@ export function ResultsListItem({
     <Button
       variant="outline"
       asChild
-      className={cn(
+      className={classNames(
         "grid h-auto w-full gap-2 rounded-lg border p-3 text-left transition",
         isSelected
           ? "bg-amber-50 ring-2 ring-amber-200 ring-offset-2"
@@ -32,7 +30,6 @@ export function ResultsListItem({
           event.preventDefault();
           onSelectWord({ word: item.word });
         }}
-        className="grid gap-2"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="grid gap-0.5">

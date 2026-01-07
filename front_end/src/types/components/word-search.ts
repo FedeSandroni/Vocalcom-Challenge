@@ -1,4 +1,4 @@
-import type { MatrixCellKey } from "@/types/components/matrix-grid";
+import type { MatrixCellKey } from "@/types";
 
 export type WordSearchHeaderProps = {
   topValue: string;

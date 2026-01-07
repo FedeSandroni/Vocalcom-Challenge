@@ -1,7 +1,5 @@
-"use client";
-
-import type { ResultsMatchControlsProps } from "@/types";
 import { Button } from "@/components/atoms";
+import type { ResultsMatchControlsProps } from "@/types";
 
 export function ResultsMatchControls({
   word,

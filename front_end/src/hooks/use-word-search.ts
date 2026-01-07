@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { WordSearchState } from "@/types";
 import {
   buildHighlightedCells,
@@ -12,7 +12,7 @@ import {
   parseTop,
   parseWordsDistinct,
   validateMatrix,
-} from "@/lib/word-search";
+} from "@/utils";
 
 const initialState: WordSearchState = {
   wordsText: "",
@@ -27,24 +27,18 @@ const initialState: WordSearchState = {
 };
 
 export function useWordSearch() {
-  const [state, setState] = React.useState<WordSearchState>(initialState);
+  const [state, setState] = useState<WordSearchState>(initialState);
 
-  const words = React.useMemo(
+  const words = useMemo(
     () => parseWordsDistinct(state.wordsText),
     [state.wordsText]
   );
-  const matrix = React.useMemo(
+  const matrix = useMemo(
     () => parseMatrixRows(state.matrixText),
     [state.matrixText]
   );
-  const matrixValidation = React.useMemo(
-    () => validateMatrix(matrix),
-    [matrix]
-  );
-  const topValidation = React.useMemo(
-    () => parseTop(state.topText),
-    [state.topText]
-  );
+  const matrixValidation = useMemo(() => validateMatrix(matrix), [matrix]);
+  const topValidation = useMemo(() => parseTop(state.topText), [state.topText]);
 
   const canSearch =
     words.length > 0 &&
@@ -57,7 +51,7 @@ export function useWordSearch() {
       ? `${state.result.meta.rows}x${state.result.meta.cols} | ${state.result.meta.distinctWords} distinct word(s)`
       : null;
 
-  const buildSelection = React.useCallback(
+  const buildSelection = useCallback(
     (
       result: WordSearchState["result"],
       word: string | null,
@@ -96,7 +90,7 @@ export function useWordSearch() {
     []
   );
 
-  const handleSelectWord = React.useCallback(
+  const handleSelectWord = useCallback(
     (payload: { word: string }) => {
       setState((prev) => ({
         ...prev,
@@ -106,7 +100,7 @@ export function useWordSearch() {
     [buildSelection]
   );
 
-  const handleSelectMatch = React.useCallback(
+  const handleSelectMatch = useCallback(
     (payload: { word: string; matchIndex: number }) => {
       setState((prev) => ({
         ...prev,
@@ -116,7 +110,7 @@ export function useWordSearch() {
     [buildSelection]
   );
 
-  const handleSearch = React.useCallback(async () => {
+  const handleSearch = useCallback(async () => {
     if (words.length === 0) {
       setState((prev) => ({
         ...prev,
@@ -215,15 +209,15 @@ export function useWordSearch() {
     words,
   ]);
 
-  const setWordsText = React.useCallback((nextValue: string) => {
+  const setWordsText = useCallback((nextValue: string) => {
     setState((prev) => ({ ...prev, wordsText: nextValue }));
   }, []);
 
-  const setMatrixText = React.useCallback((nextValue: string) => {
+  const setMatrixText = useCallback((nextValue: string) => {
     setState((prev) => ({ ...prev, matrixText: nextValue }));
   }, []);
 
-  const setTopText = React.useCallback((nextValue: string) => {
+  const setTopText = useCallback((nextValue: string) => {
     setState((prev) => ({ ...prev, topText: nextValue }));
   }, []);
 

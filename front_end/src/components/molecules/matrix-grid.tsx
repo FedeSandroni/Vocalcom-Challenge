@@ -1,7 +1,5 @@
-"use client";
-
+import classNames from "classnames";
 import type { MatrixCellKey, MatrixGridProps } from "@/types";
-import { cn } from "@/lib/utils";
 
 export function MatrixGrid({
   matrix,
@@ -22,7 +20,7 @@ export function MatrixGrid({
   }
 
   return (
-    <div className={cn("w-full overflow-x-auto", className)}>
+    <div className={classNames("w-full overflow-x-auto", className)}>
       <div
         role="grid"
         aria-rowcount={rowCount}
@@ -66,7 +64,7 @@ export function MatrixGrid({
                       }
                     : undefined
                 }
-                className={cn(
+                className={classNames(
                   "flex h-9 w-9 select-none items-center justify-center rounded-md border bg-white text-sm font-medium leading-none",
                   "sm:h-10 sm:w-10",
                   isHighlighted &&

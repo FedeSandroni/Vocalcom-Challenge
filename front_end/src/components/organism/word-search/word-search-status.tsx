@@ -1,7 +1,5 @@
-"use client";
-
-import type { WordSearchStatusProps } from "@/types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/atoms";
+import type { WordSearchStatusProps } from "@/types";
 
 export function WordSearchStatus({ errorMessage }: WordSearchStatusProps) {
   if (!errorMessage) return null;

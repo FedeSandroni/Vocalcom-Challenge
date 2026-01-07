@@ -1,9 +1,6 @@
-"use client";
-
-import type { WordSearchInputPanelProps } from "@/types";
 import { Badge, Card, CardContent, Separator } from "@/components/atoms";
-import { MatrixInput } from "@/components/molecules/matrix-input";
-import { WordsInput } from "@/components/molecules/words-input";
+import { MatrixInput, WordsInput } from "@/components/molecules";
+import type { WordSearchInputPanelProps } from "@/types";
 
 export function WordSearchInputPanel({
   wordsValue,
@@ -30,9 +27,9 @@ export function WordSearchInputPanel({
           onChange={onMatrixChange}
           helperText={matrixHelperText}
         />
-        {matrixErrorText ? (
+        {matrixErrorText && (
           <p className="text-xs text-destructive">{matrixErrorText}</p>
-        ) : null}
+        )}
       </CardContent>
     </Card>
   );

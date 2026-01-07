@@ -1,9 +1,7 @@
-"use client";
-
-import type { ResultsListProps } from "@/types";
+import classNames from "classnames";
 import { Badge, Card, CardContent, Separator } from "@/components/atoms";
-import { cn } from "@/lib/utils";
-import { ResultsListItem } from "@/components/molecules/results-list-item";
+import type { ResultsListProps } from "@/types";
+import { ResultsListItem } from "./results-list-item";
 
 export function ResultsList({
   items,
@@ -17,7 +15,7 @@ export function ResultsList({
 
   return (
     <Card
-      className={cn(
+      className={classNames(
         "overflow-hidden animate-in fade-in-0 slide-in-from-bottom-4 duration-500 delay-100",
         className
       )}

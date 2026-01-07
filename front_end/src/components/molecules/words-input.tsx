@@ -1,11 +1,9 @@
-"use client";
-
-import * as React from "react";
-import type { WordsInputProps } from "@/types";
+import classNames from "classnames";
+import { useMemo } from "react";
 import { Textarea } from "@/components/atoms";
-import { buildWordsPreviewState } from "@/lib/word-search";
-import { cn } from "@/lib/utils";
-import { WordsPreview } from "@/components/molecules/words-preview";
+import type { WordsInputProps } from "@/types";
+import { buildWordsPreviewState } from "@/utils";
+import { WordsPreview } from "./words-preview";
 
 const DEFAULT_LABEL = "Words";
 const DEFAULT_PLACEHOLDER =
@@ -19,20 +17,16 @@ export function WordsInput({
   helperText,
   className,
 }: WordsInputProps) {
-  const previewState = React.useMemo(
-    () => buildWordsPreviewState(value),
-    [value]
-  );
+  const previewState = useMemo(() => buildWordsPreviewState(value), [value]);
 
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={classNames("grid gap-1.5", className)}>
       <div className="flex items-end justify-between gap-3">
         <label className="text-xs font-medium text-foreground">{label}</label>
         <span className="text-xs text-muted-foreground">
           {previewState.distinctCount} distinct
-          {previewState.duplicatesRemoved > 0
-            ? ` | ${previewState.duplicatesRemoved} duplicate(s) removed`
-            : ""}
+          {previewState.duplicatesRemoved > 0 &&
+            ` | ${previewState.duplicatesRemoved} duplicate(s) removed`}
         </span>
       </div>
 
@@ -43,9 +37,9 @@ export function WordsInput({
         className="min-h-32 resize-y"
       />
 
-      {helperText ? (
+      {helperText && (
         <p className="text-xs text-muted-foreground">{helperText}</p>
-      ) : null}
+      )}
 
       <WordsPreview state={previewState} />
     </div>

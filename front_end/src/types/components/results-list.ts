@@ -1,4 +1,4 @@
-import type { WordSearchTopItem } from "@/types/word-search";
+import type { WordSearchTopItem } from "@/types";
 
 export type ResultsListProps = {
   items: WordSearchTopItem[];

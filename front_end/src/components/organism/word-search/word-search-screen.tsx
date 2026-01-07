@@ -1,12 +1,12 @@
 "use client";
 
-import { ResultsList } from "@/components/molecules/results-list";
-import { MAX_MATRIX_SIZE } from "@/lib/word-search";
-import { useWordSearch } from "@/hooks/use-word-search";
-import { WordSearchHeader } from "@/components/organism/word-search/word-search-header";
-import { WordSearchInputPanel } from "@/components/organism/word-search/word-search-input-panel";
-import { WordSearchMatrixPreview } from "@/components/organism/word-search/word-search-matrix-preview";
-import { WordSearchStatus } from "@/components/organism/word-search/word-search-status";
+import { ResultsList } from "@/components/molecules";
+import { useWordSearch } from "@/hooks";
+import { MAX_MATRIX_SIZE } from "@/utils";
+import { WordSearchHeader } from "./word-search-header";
+import { WordSearchInputPanel } from "./word-search-input-panel";
+import { WordSearchMatrixPreview } from "./word-search-matrix-preview";
+import { WordSearchStatus } from "./word-search-status";
 
 export function WordSearchScreen() {
   const {

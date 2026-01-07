@@ -1,5 +1,4 @@
-import type { MatrixCellKey } from "@/types/components/matrix-grid";
-import type { WordSearchResponse } from "@/types/word-search";
+import type { MatrixCellKey, WordSearchResponse } from "@/types";
 
 export type WordSearchState = {
   wordsText: string;

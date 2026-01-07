@@ -1,8 +1,6 @@
-"use client";
-
-import type { WordSearchMatrixPreviewProps } from "@/types";
 import { Badge, Card, CardContent, Separator } from "@/components/atoms";
-import { MatrixGrid } from "@/components/molecules/matrix-grid";
+import { MatrixGrid } from "@/components/molecules";
+import type { WordSearchMatrixPreviewProps } from "@/types";
 
 export function WordSearchMatrixPreview({
   matrix,

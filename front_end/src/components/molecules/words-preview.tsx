@@ -1,5 +1,3 @@
-"use client";
-
 import type { WordsPreviewProps } from "@/types";
 
 const DEFAULT_MAX_PREVIEW = 32;
@@ -23,11 +21,11 @@ export function WordsPreview({ state, maxPreview }: WordsPreviewProps) {
             {word.original}
           </span>
         ))}
-        {remaining > 0 ? (
+        {remaining > 0 && (
           <span className="rounded-full border bg-muted px-2.5 py-1 text-xs text-muted-foreground">
             +{remaining} more
           </span>
-        ) : null}
+        )}
       </div>
     </div>
   );
