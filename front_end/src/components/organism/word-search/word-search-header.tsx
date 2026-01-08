@@ -11,14 +11,6 @@ export function WordSearchHeader({
       <CardContent className="grid gap-4 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs">
-                Word Search
-              </Badge>
-              <Badge variant="outline" className="text-xs">
-                H / V directions
-              </Badge>
-            </div>
             <h1 className="text-xl font-semibold tracking-tight">
               Find matches fast
             </h1>
