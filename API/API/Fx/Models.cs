@@ -1,4 +1,4 @@
-﻿namespace API.Core;
+﻿namespace API.Fx;
 
 public enum Direction { Horizontal, Vertical }
 

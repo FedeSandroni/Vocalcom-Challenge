@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.ComponentModel.DataAnnotations;
 
-namespace API.Infraestructure;
+namespace API.Infrastructure;
 
 /// <summary>
 /// Validates that a matrix is rectangular, non-empty, and within size limits.

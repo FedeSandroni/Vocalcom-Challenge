@@ -1,7 +1,6 @@
-﻿using API.Infrastructure;
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 
-namespace API.Core;
+namespace API.Fx;
 
 /// <summary>
 /// Word search engine that finds words inside a character matrix.

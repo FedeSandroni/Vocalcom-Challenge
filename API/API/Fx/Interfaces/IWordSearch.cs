@@ -1,4 +1,4 @@
-﻿namespace API.Core.Interfaces;
+﻿namespace API.Fx.Interfaces;
 
 public interface IWordSearch
 {

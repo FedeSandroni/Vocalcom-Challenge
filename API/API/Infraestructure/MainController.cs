@@ -1,4 +1,4 @@
-﻿namespace API.Infraestructure;
+﻿namespace API.Infrastructure;
 
 [Route("[controller]")]
 [ApiController]

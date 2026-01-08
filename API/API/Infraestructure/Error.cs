@@ -6,6 +6,7 @@
 /// </summary>
 public static class Error
 {
+    //General errors
     public static ApiError E1 { get; } = new ApiError("An unexpected error occurred while performing the word search. Please try again later.", 1000);
 
     // Validation errors
