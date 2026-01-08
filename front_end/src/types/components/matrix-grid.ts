@@ -1,3 +1,5 @@
+import type { WordSearchMatch } from "@/types";
+
 export type MatrixCellKey = `${number}:${number}`;
 
 export type MatrixCellClickPayload = {
@@ -8,7 +10,7 @@ export type MatrixCellClickPayload = {
 
 export type MatrixGridProps = {
   matrix: string[];
-  highlightedCells?: ReadonlySet<MatrixCellKey>;
+  highlightedMatches?: WordSearchMatch[];
   className?: string;
   cellClassName?: string;
   onCellClick?: (payload: MatrixCellClickPayload) => void;

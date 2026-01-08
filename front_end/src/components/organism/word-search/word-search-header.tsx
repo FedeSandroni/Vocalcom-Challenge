@@ -1,10 +1,7 @@
-import { Badge, Button, Card, CardContent } from "@/components/atoms";
+import { Badge, Card, CardContent } from "@/components/atoms";
 import type { WordSearchHeaderProps } from "@/types";
 
 export function WordSearchHeader({
-  onSearch,
-  canSearch,
-  isSearching,
   wordsCount,
   matrixLabel,
   metaLabel,
@@ -30,16 +27,6 @@ export function WordSearchHeader({
             </p>
           </div>
 
-          <div className="grid gap-2">
-            <Button
-              type="button"
-              className="h-9"
-              disabled={!canSearch}
-              onClick={onSearch}
-            >
-              {isSearching ? "Searching..." : "Search"}
-            </Button>
-          </div>
         </div>
 
         <div className="flex flex-wrap gap-2">

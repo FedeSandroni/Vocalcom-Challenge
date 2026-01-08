@@ -8,11 +8,6 @@ export type {
   MatrixValidationState,
 } from "./matrix-input";
 export type {
-  ResultsListItemProps,
-  ResultsListProps,
-  ResultsMatchControlsProps,
-} from "./results-list";
-export type {
   WordSearchHeaderProps,
   WordSearchInputPanelProps,
   WordSearchMatrixPreviewProps,

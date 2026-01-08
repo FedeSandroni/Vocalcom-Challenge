@@ -1,4 +1,4 @@
-import type { MatrixCellKey, WordSearchResponse } from "@/types";
+import type { WordSearchMatch, WordSearchResponse } from "@/types";
 
 export type WordSearchState = {
   wordsText: string;
@@ -6,7 +6,5 @@ export type WordSearchState = {
   isLoading: boolean;
   errorMessage: string | null;
   result: WordSearchResponse | null;
-  selectedWord: string | null;
-  selectedMatchIndex: number;
-  highlightedCells: ReadonlySet<MatrixCellKey> | null;
+  highlightedMatches: WordSearchMatch[] | null;
 };

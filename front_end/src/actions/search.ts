@@ -16,6 +16,7 @@ export const searchWords = async (
       ApiWordSearchResponse,
       ApiWordSearchResponse
     >("/wordsearch", request);
+
     return { ok: true, data: mapApiResponse(data) };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {

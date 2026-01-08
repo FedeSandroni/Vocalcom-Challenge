@@ -1,4 +1,5 @@
 ﻿using API.Infrastructure;
+using System.Collections.Concurrent;
 
 namespace API.Core;
 
@@ -19,8 +20,27 @@ public sealed class FxWordSearch : IWordSearch
     /// <returns>An <see cref="IActionResult"/> containing a <see cref="WordSearchResponse"/>.</returns>
     public IActionResult Search(WordSearchRequest request)
     {
+        if (request == null || request.Matrix == null || request.Words == null)
+        {
+            return new BadRequestObjectResult(Error.E2);
+        }
+
+        if (request.Matrix.Count == 0 || request.Matrix.Any(row => row.Length != request.Matrix.First().Length))
+        {
+            return new BadRequestObjectResult(Error.E3);
+        }
+
+        if (request.Words.Count == 0)
+        {
+            return new BadRequestObjectResult(Error.E4);
+        }
+
         try
         {
+            int cols = request.Matrix.All(row => row.Length == request.Matrix.First().Length)
+                ? request.Matrix.First().Length
+                : throw new InvalidOperationException("Matrix rows have inconsistent lengths.");
+
             List<string> distinctWords =
             [
                 .. request.Words
@@ -54,7 +74,7 @@ public sealed class FxWordSearch : IWordSearch
                 Meta = new MetaDto
                 {
                     Rows = request.Matrix.Count,
-                    Cols = request.Matrix.First().Length,
+                    Cols = cols,
                     DistinctWords = distinctWords.Count
                 }
             };
@@ -63,8 +83,6 @@ public sealed class FxWordSearch : IWordSearch
         }
         catch
         {
-            //Here you can have a error logger in another database to log the exception details for further analysis.
-
             return new ObjectResult(Error.E1)
             {
                 StatusCode = StatusCodes.Status500InternalServerError
@@ -120,55 +138,50 @@ public sealed class FxWordSearch : IWordSearch
     /// </summary>
     private static List<Match> FindMatches(List<string> matrix, string word)
     {
-        try
+        var matches = new ConcurrentBag<Match>();
+        int rows = matrix.Count;
+        int columns = matrix.First().Length;
+        int wordLength = word.Length;
+
+        Parallel.For(0, rows, rowIndex =>
         {
-            List<Match> matches = [];
+            string currentRow = matrix[rowIndex];
 
-            int rows = matrix.Count;
-            int columns = matrix.First().Length;
-            int wordLength = word.Length;
-
-            for (int rowIndex = 0; rowIndex < rows; rowIndex++)
+            for (int columnIndex = 0; columnIndex < columns; columnIndex++)
             {
-                string currentRow = matrix.ElementAt(rowIndex);
+                char currentChar = currentRow[columnIndex];
 
-                for (int columnIndex = 0; columnIndex < columns; columnIndex++)
+                if (!AreEqualIgnoreCase(currentChar, word.First()))
                 {
-                    char currentChar = currentRow.ElementAt(columnIndex);
+                    continue;
+                }
 
-                    if (!AreEqualIgnoreCase(currentChar, word.First()))
+                bool canMatchHorizontal = columnIndex + wordLength <= columns;
+                if (canMatchHorizontal)
+                {
+                    bool isHorizontalMatch = MatchHorizontal(matrix, word, rowIndex, columnIndex);
+                    if (isHorizontalMatch)
                     {
-                        continue;
+                        matches.Add(new Match(rowIndex, columnIndex, Direction.Horizontal, wordLength));
                     }
+                }
 
-                    bool canMatchHorizontal = columnIndex + wordLength <= columns;
-                    if (canMatchHorizontal)
+                bool canMatchVertical = rowIndex + wordLength <= rows;
+                if (canMatchVertical)
+                {
+                    bool isVerticalMatch = MatchVertical(matrix, word, rowIndex, columnIndex);
+                    if (isVerticalMatch)
                     {
-                        bool isHorizontalMatch = MatchHorizontal(matrix, word, rowIndex, columnIndex);
-                        if (isHorizontalMatch)
-                        {
-                            matches.Add(new Match(rowIndex, columnIndex, Direction.Horizontal, wordLength));
-                        }
-                    }
-
-                    bool canMatchVertical = rowIndex + wordLength <= rows;
-                    if (canMatchVertical)
-                    {
-                        bool isVerticalMatch = MatchVertical(matrix, word, rowIndex, columnIndex);
-                        if (isVerticalMatch)
-                        {
-                            matches.Add(new Match(rowIndex, columnIndex, Direction.Vertical, wordLength));
-                        }
+                        matches.Add(new Match(rowIndex, columnIndex, Direction.Vertical, wordLength));
                     }
                 }
             }
+        });
 
-            return matches;
-        }
-        catch
-        {
-            return [];
-        }
+        return [.. matches.OrderBy(m => m.Row)
+                          .ThenBy(m => m.Column)
+                          .ThenBy(m => m.Direction)
+                          .ToList()];
     }
 
     /// <summary>
@@ -176,27 +189,24 @@ public sealed class FxWordSearch : IWordSearch
     /// </summary>
     private static bool MatchHorizontal(List<string> matrix, string word, int rowIndex, int columnStart)
     {
-        try
-        {
-            string row = matrix.ElementAt(rowIndex);
-
-            for (int i = 0; i < word.Length; i++)
-            {
-                char matrixChar = row.ElementAt(columnStart + i);
-                char wordChar = word.ElementAt(i);
-
-                if (!AreEqualIgnoreCase(matrixChar, wordChar))
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-        catch
+        if (columnStart + word.Length > matrix[rowIndex].Length)
         {
             return false;
         }
+
+        string row = matrix[rowIndex];
+        for (int i = 0; i < word.Length; i++)
+        {
+            char matrixChar = row[columnStart + i];
+            char wordChar = word[i];
+
+            if (!AreEqualIgnoreCase(matrixChar, wordChar))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -204,26 +214,24 @@ public sealed class FxWordSearch : IWordSearch
     /// </summary>
     private static bool MatchVertical(List<string> matrix, string word, int rowStart, int columnIndex)
     {
-        try
-        {
-            for (int i = 0; i < word.Length; i++)
-            {
-                string row = matrix.ElementAt(rowStart + i);
-                char matrixChar = row.ElementAt(columnIndex);
-                char wordChar = word.ElementAt(i);
-
-                if (!AreEqualIgnoreCase(matrixChar, wordChar))
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-        catch
+        if (rowStart + word.Length > matrix.Count)
         {
             return false;
         }
+
+        for (int i = 0; i < word.Length; i++)
+        {
+            string row = matrix[rowStart + i];
+            char matrixChar = row[columnIndex];
+            char wordChar = word[i];
+
+            if (!AreEqualIgnoreCase(matrixChar, wordChar))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -231,14 +239,7 @@ public sealed class FxWordSearch : IWordSearch
     /// </summary>
     private static bool AreEqualIgnoreCase(char left, char right)
     {
-        try
-        {
-            return char.ToUpperInvariant(left) == char.ToUpperInvariant(right);
-        }
-        catch
-        {
-            return false;
-        }
+        return char.ToUpperInvariant(left) == char.ToUpperInvariant(right);
     }
 
     #endregion Private Methods

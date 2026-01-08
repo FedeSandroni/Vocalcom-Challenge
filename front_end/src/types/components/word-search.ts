@@ -1,9 +1,6 @@
-import type { MatrixCellKey } from "@/types";
+import type { WordSearchMatch } from "@/types";
 
 export type WordSearchHeaderProps = {
-  onSearch: () => void;
-  canSearch: boolean;
-  isSearching: boolean;
   wordsCount: number;
   matrixLabel: string;
   metaLabel: string | null;
@@ -20,7 +17,7 @@ export type WordSearchInputPanelProps = {
 
 export type WordSearchMatrixPreviewProps = {
   matrix: string[];
-  highlightedCells?: ReadonlySet<MatrixCellKey>;
+  highlightedMatches?: WordSearchMatch[];
   matrixSizeLabel: string;
 };
 

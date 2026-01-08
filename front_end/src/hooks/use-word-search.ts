@@ -1,9 +1,8 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import type { WordSearchState } from "@/types";
+import type { WordSearchMatch, WordSearchState } from "@/types";
 import {
-  buildHighlightedCells,
   buildWordSearchRequest,
   parseMatrixRows,
   parseWordsDistinct,
@@ -17,9 +16,7 @@ const initialState: WordSearchState = {
   isLoading: false,
   errorMessage: null,
   result: null,
-  selectedWord: null,
-  selectedMatchIndex: 0,
-  highlightedCells: null,
+  highlightedMatches: null,
 };
 
 export function useWordSearch() {
@@ -45,63 +42,20 @@ export function useWordSearch() {
       ? `${state.result.meta.rows}x${state.result.meta.cols} | ${state.result.meta.distinctWords} distinct word(s)`
       : null;
 
-  const buildSelection = useCallback(
-    (
-      result: WordSearchState["result"],
-      word: string | null,
-      matchIndex: number
-    ) => {
-      if (!result || !word) {
-        return {
-          selectedWord: null,
-          selectedMatchIndex: 0,
-          highlightedCells: null,
-        };
-      }
+  const buildHighlights = useCallback(
+    (result: WordSearchState["result"]) => {
+      if (!result) return null;
+      const highlighted: WordSearchMatch[] = [];
 
-      const selectedItem = result.top.find((item) => item.word === word);
-      if (!selectedItem || selectedItem.matches.length === 0) {
-        return {
-          selectedWord: word,
-          selectedMatchIndex: 0,
-          highlightedCells: null,
-        };
-      }
+      result.top.forEach((item) => {
+        item.matches.forEach((match) => {
+          highlighted.push(match);
+        });
+      });
 
-      const safeIndex =
-        matchIndex >= 0 && matchIndex < selectedItem.matches.length
-          ? matchIndex
-          : 0;
-
-      return {
-        selectedWord: word,
-        selectedMatchIndex: safeIndex,
-        highlightedCells: buildHighlightedCells(
-          selectedItem.matches[safeIndex]
-        ),
-      };
+      return highlighted;
     },
     []
-  );
-
-  const handleSelectWord = useCallback(
-    (payload: { word: string }) => {
-      setState((prev) => ({
-        ...prev,
-        ...buildSelection(prev.result, payload.word, 0),
-      }));
-    },
-    [buildSelection]
-  );
-
-  const handleSelectMatch = useCallback(
-    (payload: { word: string; matchIndex: number }) => {
-      setState((prev) => ({
-        ...prev,
-        ...buildSelection(prev.result, payload.word, payload.matchIndex),
-      }));
-    },
-    [buildSelection]
   );
 
   const handleSearch = useCallback(async () => {
@@ -110,7 +64,7 @@ export function useWordSearch() {
         ...prev,
         errorMessage: "Add at least one word.",
         result: null,
-        ...buildSelection(null, null, 0),
+        highlightedMatches: null,
       }));
       return;
     }
@@ -120,7 +74,7 @@ export function useWordSearch() {
         ...prev,
         errorMessage: matrixValidation.message,
         result: null,
-        ...buildSelection(null, null, 0),
+        highlightedMatches: null,
       }));
       return;
     }
@@ -131,28 +85,25 @@ export function useWordSearch() {
 
     try {
       const actionResult = await searchWords(requestBody);
-      console.log(actionResult);
       if (actionResult.ok === false) {
         setState((prev) => ({
           ...prev,
           isLoading: false,
           errorMessage: actionResult.message,
           result: null,
-          ...buildSelection(null, null, 0),
+          highlightedMatches: null,
         }));
         return;
       }
 
       const extractedResponse = actionResult.data;
-      const firstWord =
-        extractedResponse.top.length > 0 ? extractedResponse.top[0].word : null;
 
       setState((prev) => ({
         ...prev,
         isLoading: false,
         errorMessage: null,
         result: extractedResponse,
-        ...buildSelection(extractedResponse, firstWord, 0),
+        highlightedMatches: buildHighlights(extractedResponse),
       }));
     } catch {
       setState((prev) => ({
@@ -160,11 +111,11 @@ export function useWordSearch() {
         isLoading: false,
         errorMessage: "API is unreachable or a network error occurred.",
         result: null,
-        ...buildSelection(null, null, 0),
+        highlightedMatches: null,
       }));
     }
   }, [
-    buildSelection,
+    buildHighlights,
     matrix,
     matrixValidation.isValid,
     matrixValidation.message,
@@ -188,8 +139,6 @@ export function useWordSearch() {
     metaLabel,
     setWordsText,
     setMatrixText,
-    handleSelectWord,
-    handleSelectMatch,
     handleSearch,
   };
 }

@@ -1,10 +1,10 @@
 "use client";
 
-import { ResultsList } from "@/components/molecules";
+import { Button } from "@/components/atoms";
+import { MatrixInput, WordsInput } from "@/components/molecules";
 import { useWordSearch } from "@/hooks";
 import { MAX_MATRIX_SIZE } from "@/utils";
 import { WordSearchHeader } from "./word-search-header";
-import { WordSearchInputPanel } from "./word-search-input-panel";
 import { WordSearchMatrixPreview } from "./word-search-matrix-preview";
 import { WordSearchStatus } from "./word-search-status";
 
@@ -13,13 +13,10 @@ export function WordSearchScreen() {
     state,
     words,
     matrix,
-    matrixValidation,
     canSearch,
     metaLabel,
     setWordsText,
     setMatrixText,
-    handleSelectWord,
-    handleSelectMatch,
     handleSearch,
   } = useWordSearch();
 
@@ -28,15 +25,6 @@ export function WordSearchScreen() {
       ? `${matrix.length}x${matrix[0].length}`
       : "N/A";
 
-  const matrixErrorText =
-    matrixValidation.isValid === false && matrix.length > 0
-      ? matrixValidation.message
-      : null;
-  const panelMatrixErrorText =
-    matrixErrorText === "Matrix rows must all have the same length."
-      ? null
-      : matrixErrorText;
-
   return (
     <section className="relative grid gap-6">
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -44,38 +32,40 @@ export function WordSearchScreen() {
         <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full" />
       </div>
       <WordSearchHeader
-        onSearch={handleSearch}
-        canSearch={canSearch}
-        isSearching={state.isLoading}
         wordsCount={words.length}
         matrixLabel={matrixSizeLabel}
         metaLabel={metaLabel}
       />
       <WordSearchStatus errorMessage={state.errorMessage} />
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-        <div className="grid gap-6">
-          <WordSearchInputPanel
-            wordsValue={state.wordsText}
-            matrixValue={state.matrixText}
-            onWordsChange={setWordsText}
-            onMatrixChange={setMatrixText}
-            matrixHelperText={`Max size: ${MAX_MATRIX_SIZE}x${MAX_MATRIX_SIZE}`}
-            matrixErrorText={panelMatrixErrorText}
-          />
+      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[auto_auto_auto] lg:items-start">
+        <WordsInput
+          value={state.wordsText}
+          onChange={setWordsText}
+          className="lg:col-start-1 lg:row-start-1"
+        />
+        <MatrixInput
+          value={state.matrixText}
+          onChange={setMatrixText}
+          helperText={`Max size: ${MAX_MATRIX_SIZE}x${MAX_MATRIX_SIZE}`}
+          className="lg:col-start-1 lg:row-start-2"
+        />
+        <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-4 lg:self-stretch lg:h-full">
           <WordSearchMatrixPreview
             matrix={matrix}
-            highlightedCells={state.highlightedCells ?? undefined}
+            highlightedMatches={state.highlightedMatches ?? undefined}
             matrixSizeLabel={matrixSizeLabel}
           />
         </div>
-        <ResultsList
-          items={state.result ? state.result.top : []}
-          selectedWord={state.selectedWord}
-          selectedMatchIndex={state.selectedMatchIndex}
-          onSelectWord={handleSelectWord}
-          onSelectMatch={handleSelectMatch}
-          className="lg:sticky lg:top-6"
-        />
+        <div className="flex justify-end lg:col-start-1 lg:row-start-3 lg:justify-start lg:self-end">
+          <Button
+            type="button"
+            className="h-9"
+            disabled={!canSearch}
+            onClick={handleSearch}
+          >
+            {state.isLoading ? "Searching..." : "Search"}
+          </Button>
+        </div>
       </div>
     </section>
   );
