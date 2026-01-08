@@ -49,10 +49,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env
-.env.dev
-.env.prod
+# env files (can opt-in for committing if needed) For challenge i comment de .env files
+# .env
+# .env.dev
+# .env.prod
 
 # vercel
 .vercel
