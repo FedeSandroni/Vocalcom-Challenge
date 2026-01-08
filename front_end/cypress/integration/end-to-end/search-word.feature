@@ -44,6 +44,7 @@ Feature: Word Search
     When User clicks on the button with text "Search"
     Then View renders a "span" displaying the text "Last run: 3x5 | 2 distinct word(s)"
     Then Matrix grid has 0 highlighted cells
+    Then User takes a screenshot called "search_no_matches"
 
   Scenario: User sees matches after searching
     Given User opens the "/" page and device is "macbook-16"
@@ -98,3 +99,4 @@ Feature: Word Search
     When User clicks on the button with text "Search"
     Then View renders a "span" displaying the text "Last run: 3x5 | 3 distinct word(s)"
     Then Matrix grid has 8 highlighted cells
+    Then User takes a screenshot called "search_with_matches"
